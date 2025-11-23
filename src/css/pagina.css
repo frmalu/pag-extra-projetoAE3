@@ -1,0 +1,206 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background-image: url("../imagens/fundo.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    backdrop-filter: blur(4px);
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fora-do-cartao {
+    text-align: center;
+    color: white;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.titulo {
+    font-size: 50px
+}
+
+.animais {
+    display: flex;
+    gap: 30px;
+    padding: 30px 0;
+}
+
+.cartao-animal {
+    border-radius: 10px;
+    display: none;;
+    max-width: 360px;
+
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.cartao-animal.aberto {
+    display: block;
+}
+
+.cartao-animal img {
+    width: 100%;
+    height: 100%;
+    margin-top: 10px;
+}
+
+.cartao-animal .cartao-topo {
+    padding: 30px 40px 0;
+}
+
+.cartao-animal .nome {
+    margin-bottom: 5px;
+}
+
+.cartao-animal .tipo {
+    background-color: #c91d1d;
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 2px 10px;
+}
+
+.cartao-animal .detalhes {
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cartao-animal .cartao-informacoes {
+    display: flex;
+    justify-content: space-between;
+    padding: 80px 30px 50px;
+    margin-top: -70px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.cartao-animal .cartao-informacoes h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid white;
+}
+
+.cartao-animal .cartao-informacoes .descricao {
+    padding: 0 10px;
+    font-size: 15px;
+    max-height: 150px;
+    overflow-y: scroll;
+    color: white;
+}
+
+.categ-iucn {
+    background-color: black;
+}
+
+
+/*
+parte do codigo especifico pro card das ongs pq é o unico diferente
+*/
+.categ-ongs {
+    background-color: black;
+}
+
+.cartao-animal.categ-ongs {
+    height: 672px;
+    flex-direction: column;
+}
+
+.cartao-animal.categ-ongs.aberto {
+    display: flex;
+}
+
+.cartao-animal.categ-ongs .cartao-informacoes {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.cartao-animal.categ-ongs .descricao {
+    max-height: none;
+    height: auto;
+}
+
+.cartao-animal.categ-ongs .cartao-topo {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cartao-animal.categ-ongs .cartao-informacoes {
+    padding-top: 10px;
+}
+
+.cartao-animal.categ-ongs .descricao ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.cartao-animal.categ-ongs .descricao li {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+}
+
+.cartao-animal.categ-ongs .descricao a {
+    color: #3498db;
+    text-decoration: none;
+    display: block;
+}
+
+.cartao-animal.categ-ongs .descricao a:hover {
+    color: #5dade2;
+    text-decoration: underline;
+}
+
+
+.listagem .animal#infos {
+    background-color: #c91d1d;
+    color: white;
+}
+
+.listagem {
+    width: 250px;
+    font-size: 15px;
+
+}
+
+.listagem .animal {
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 30px;
+    min-height: 70px;
+
+    transition: 0.15 ease-in-out;
+}
+
+.listagem .animal:hover {
+    transform: scale(1.05);
+}
+
+.listagem .animal.ativo {
+    background-color: white;
+    color: black;
+}
